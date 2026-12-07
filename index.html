@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Javier Castro | Developer Portfolio</title>
+    <link rel="icon" type="image/png" href="https://www.javierc.online/avatar.png">
+    <link rel="apple-touch-icon" href="https://www.javierc.online/avatar.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <style>
@@ -14,9 +16,12 @@
             --text-dim: #94a3b8;
             --accent: #a855f7;
             --accent-glow: rgba(168, 85, 247, 0.4);
+            --pink: #ec4899;
+            --pink-glow: rgba(236, 72, 153, 0.45);
             --border: #27272a;
             --gradient-1: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
             --gradient-2: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            --gradient-pink: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
         }
 
         * {
@@ -505,6 +510,14 @@
             line-height: 1.7;
         }
 
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
         .contact-btn {
             display: inline-flex;
             align-items: center;
@@ -562,6 +575,26 @@
 
         .contact-btn:hover i {
             transform: translateX(4px);
+        }
+
+        .contact-btn-pink {
+            background: var(--gradient-pink);
+            color: white;
+            box-shadow: 
+                -4px 0 0 0 var(--pink),
+                4px 0 0 0 var(--pink),
+                0 -4px 0 0 var(--pink),
+                0 4px 0 0 var(--pink),
+                0 4px 20px var(--pink-glow);
+        }
+
+        .contact-btn-pink:hover {
+            box-shadow: 
+                -4px 0 0 0 var(--text-main),
+                4px 0 0 0 var(--text-main),
+                0 -4px 0 0 var(--text-main),
+                0 4px 0 0 var(--text-main),
+                0 8px 30px rgba(236, 72, 153, 0.65);
         }
 
         .social-links {
@@ -636,6 +669,14 @@
                 0 4px 0 0 var(--border),
                 0 4px 16px rgba(0, 0, 0, 0.2);
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .footer-tagline {
+            display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
@@ -644,6 +685,35 @@
         footer i {
             color: var(--accent);
             font-size: 1.3rem;
+        }
+
+        .license-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 15px;
+            border-top: 2px dashed var(--border);
+            width: 100%;
+        }
+
+        .license-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .license-footer a:hover {
+            transform: translateY(-2px);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .license-badge {
+            height: 28px;
+            image-rendering: pixelated;
         }
 
         @media (max-width: 768px) {
@@ -691,7 +761,7 @@
             <img src="avatar.png" alt="Javier Castro" class="avatar">
             <div class="header-text">
                 <h1>Hi, I'm Javier Castro</h1>
-                <p>I code for fun, and I'm a musician, singer, voice actor, YouTuber, etc... Passionate about programming and open-source software, I mainly focus on system tool development and improving Linux ecosystems.</p>
+                <p>I code for fun, and I'm a musician, singer, voice actor, YouTuber, etc... Passionate about programming and open-source software, I mainly focus on system tool development, DevOps infrastructure, self-hosting, and improving Linux ecosystems.</p>
             </div>
         </div>
     </header>
@@ -711,7 +781,7 @@
         </button>
     </div>
 
-    <section id="stack" class="tab-content active">
+   <section id="stack" class="tab-content active">
         <h2 class="section-title">Technologies & Tools</h2>
         <div class="tech-stack">
             <div class="tech-category">
@@ -739,19 +809,24 @@
                     <img src="https://img.shields.io/badge/FreeBSD-AB2B28?style=for-the-badge&logo=freebsd&logoColor=white" alt="FreeBSD">
                 </div>
             </div>
+            <div class="tech-category">
+                <h3>DevOps & Infrastructure</h3>
+                <div class="tech-badges">
+                    <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+                    <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare">
+                    <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx">
+                    <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions">
+                    <img src="https://img.shields.io/badge/CI%2FCD-4A154B?style=for-the-badge&logo=gitlab&logoColor=white" alt="CI/CD">
+                    <img src="https://img.shields.io/badge/VPS_%26_Self--Hosting-181717?style=for-the-badge&logo=linux-containers&logoColor=white" alt="VPS & Self-Hosting">
+                    <img src="https://img.shields.io/badge/SSH-222222?style=for-the-badge&logo=gnubash&logoColor=white" alt="SSH">
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="projects" class="tab-content">
         <h2 class="section-title">Featured Projects</h2>
         <ul class="projects-list">
-            <li onclick="window.open('https://github.com/Trinity-LA/Trinity-Launcher', '_blank')">
-                <div class="project-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <span class="project-name">Trinity Launcher</span>
-                <p class="project-description">Development of an efficient launcher for mc-bedrock. Optimized for performance and user experience.</p>
-            </li>
             <li onclick="window.open('https://neko-void.sourceforge.io/', '_blank')">
                 <div class="project-icon">
                     <i class="fas fa-code-branch"></i>
@@ -759,12 +834,33 @@
                 <span class="project-name">Neko-Void</span>
                 <p class="project-description">Technical contributions to the project's core. Focused on system optimization and package management.</p>
             </li>
+            <li onclick="window.open('https://github.com/javiercplus/Onion-gguf/tree/master', '_blank')">
+                <div class="project-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span class="project-name">Onion-gguf</span>
+                <p class="project-description">Lightweight utility and tooling built around GGUF local AI models, streamlining execution and model management workflows.</p>
+            </li>
             <li onclick="window.open('https://github.com/javiercplus?tab=repositories&q=void&type=&language=&sort=', '_blank')">
                 <div class="project-icon">
                     <i class="fab fa-linux"></i>
                 </div>
                 <span class="project-name">Void Linux</span>
                 <p class="project-description">Participating in the development and maintenance of the distribution's ecosystem. Contributing to extra (unofficial) documentation and packages.</p>
+            </li>
+            <li onclick="window.open('https://github.com/javiercplus/WTFPL-BABE', '_blank')">
+                <div class="project-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <span class="project-name">WTFPL-BABE Public License</span>
+                <p class="project-description">Custom permissive software license derived from WTFPL with an irreverent twist, custom pixel-art badge, and zero-nonsense terms.</p>
+            </li>
+            <li onclick="window.open('https://github.com/Trinity-LA/Trinity-Launcher', '_blank')">
+                <div class="project-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <span class="project-name">Trinity Launcher</span>
+                <p class="project-description">Development of an efficient launcher for mc-bedrock. Optimized for performance and user experience.</p>
             </li>
         </ul>
     </section>
@@ -788,11 +884,18 @@
                     Interested in collaborating, have a question about my projects, or just want to say hi? 
                     Find all my social links and contact methods in one place.
                 </p>
-                <a href="http://linktr.ee/javiercplus" target="_blank" rel="noopener noreferrer" class="contact-btn">
-                    <i class="fas fa-link"></i>
-                    <span>Visit my Linktree</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
+                
+                <div class="contact-actions">
+                    <a href="http://linktr.ee/javiercplus" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                        <i class="fas fa-link"></i>
+                        <span>Visit my Linktree</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="mailto:franckey@javierc.online" class="contact-btn contact-btn-pink">
+                        <i class="fas fa-envelope"></i>
+                        <span>Send me an Email</span>
+                    </a>
+                </div>
                 
                 <div class="social-links">
                     <a href="https://github.com/javiercplus" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">
@@ -810,15 +913,23 @@
                 </div>
 
                 <p class="contact-link-text">
-                    Or open directly: <a href="http://linktr.ee/javiercplus" target="_blank" rel="noopener noreferrer">linktr.ee/javiercplus</a>
+                    Or open directly: <a href="http://linktr.ee/javiercplus" target="_blank" rel="noopener noreferrer">linktr.ee/javiercplus</a> · <a href="mailto:franckey@javierc.online">franckey@javierc.online</a>
                 </p>
             </div>
         </div>
     </section>
 
     <footer>
-        <i class="fas fa-code"></i>
-        <p>Programming is my hobby and my way of contributing to the growth of open-source software.</p>
+        <div class="footer-tagline">
+            <i class="fas fa-code"></i>
+            <p>Programming is my hobby and my way of contributing to the growth of open-source software.</p>
+        </div>
+        <div class="license-footer">
+            <span>Licensed under</span>
+            <a href="https://github.com/javiercplus/WTFPL-BABE" target="_blank" rel="noopener noreferrer" title="WTFPL-BABE Public License v1.0">
+                <img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe.png" alt="License: WTFPL-BABE" class="license-badge">
+            </a>
+        </div>
     </footer>
 </div>
 
